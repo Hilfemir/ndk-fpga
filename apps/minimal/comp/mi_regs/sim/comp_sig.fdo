@@ -1,0 +1,21 @@
+#Paths
+set UUT_PATH "/testbench/uut"
+
+source "./signals.fdo"
+
+# --- Signály ze samotného testbenche ---
+add wave -divider "MI_REGS - System"
+add wave -noupdate -label CLK   /testbench/clk
+add wave -noupdate -label RESET /testbench/reset
+
+add wave -divider "MI_REGS - MI32 Interface"
+add wave -noupdate -hex -label MI_ADDR /testbench/mi_addr
+add wave -noupdate -hex -label MI_DWR  /testbench/mi_dwr
+add wave -noupdate -hex -label MI_BE   /testbench/mi_be
+add wave -noupdate -label MI_RD        /testbench/mi_rd
+add wave -noupdate -label MI_WR        /testbench/mi_wr
+add wave -noupdate -label MI_ARDY      /testbench/mi_ardy
+add wave -noupdate -hex -label MI_DRD  /testbench/mi_drd
+add wave -noupdate -label MI_DRDY      /testbench/mi_drdy
+
+tb_internals $UUT_PATH

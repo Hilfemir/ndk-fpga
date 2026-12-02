@@ -1,0 +1,7 @@
+proc tb_internals { PATH } {
+    # --- Vnitřní signály testované komponenty ---
+    add wave -divider "MI_REGS - Internal Registers"
+    add wave -noupdate -hex -label "reg_0x0 (WO)" ${PATH}/reg_0x0
+    add wave -noupdate -hex -label "reg_0x4 (RO)" ${PATH}/reg_0x4
+    add wave -noupdate -hex -label "reg_0x8 (RW)" ${PATH}/reg_0x8
+}

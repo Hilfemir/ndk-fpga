@@ -23,7 +23,8 @@ architecture FULL of APPLICATION_CORE is
     -- MI bus signals distribution --
     -- (ETH_STREAMS - 1 downto 0) ==> eth-signals
     -- (ETH_STREAMS)              ==> mem-tester-wrap
-    constant MI_PORTS_RAW      : natural := ETH_STREAMS + 1;
+    -- (ETH_STREAMS + 1)          ==> mi-regs
+    constant MI_PORTS_RAW      : natural := ETH_STREAMS + 2;
     constant MI_PORTS          : natural := 2 ** log2(MI_PORTS_RAW);
 
     function mi_addr_base_f return slv_array_t is
@@ -585,6 +586,25 @@ begin
         MI_ARDY                => split_mi_ardy(ETH_STREAMS),
         MI_DRD                 => split_mi_drd(ETH_STREAMS),
         MI_DRDY                => split_mi_drdy(ETH_STREAMS)
+    );
+
+    mi_regs_i : entity work.MI_REGS
+    generic map (
+        DATA_WIDTH => MI_DATA_WIDTH,
+        ADDR_WIDTH => MI_ADDR_WIDTH
+    )
+    port map (
+        CLK     => APP_CLK,
+        RESET   => APP_RESET(0),
+
+        MI_DWR  => split_mi_dwr(ETH_STREAMS+1),
+        MI_ADDR => split_mi_addr(ETH_STREAMS+1),
+        MI_RD   => split_mi_rd(ETH_STREAMS+1),
+        MI_WR   => split_mi_wr(ETH_STREAMS+1),
+        MI_BE   => split_mi_be(ETH_STREAMS+1),
+        MI_DRD  => split_mi_drd(ETH_STREAMS+1),
+        MI_ARDY => split_mi_ardy(ETH_STREAMS+1),
+        MI_DRDY => split_mi_drdy(ETH_STREAMS+1)
     );
 
 end architecture;

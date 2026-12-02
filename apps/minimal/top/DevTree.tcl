@@ -6,8 +6,8 @@ proc dts_application {base generics} {
     set hbm_ports $GENERICS(HBM_PORTS)
     set hbm_modules $GENERICS(HBM_MODULES)
 
-    # ETH streams + 1 port for DDR/HBM testers
-    set mi_ports_raw [expr $eth_streams + 1]
+    # ETH streams + 1 port for DDR/HBM testers + 1 port for MI registers
+    set mi_ports_raw [expr $eth_streams + 2]
     # Round to nearest power of 2
     set mi_ports 1
     while {$mi_ports < $mi_ports_raw} {
@@ -48,6 +48,12 @@ proc dts_application {base generics} {
             append ret [dts_hbm_tester "hbm_tester_$i" $hbm_tester_base]
         }
     }
+
+    set mi_regs_base [expr $base + $subaddr_w * ($eth_streams + 1)]
+    append ret "mi_regs {"
+    append ret "reg = <$mi_regs_base 0x10>;"
+    append ret "compatible = \"cesnet,minimal,mi_regs\";"
+    append ret "};"
 
     append ret "};"
     return $ret
