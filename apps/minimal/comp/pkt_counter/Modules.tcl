@@ -1,0 +1,1 @@
+lappend MOD "$ENTITY_BASE/pkt_counter.vhd"

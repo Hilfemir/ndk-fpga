@@ -1,0 +1,7 @@
+proc tb_internals { PATH } {
+    # --- Vnitřní signály testované komponenty ---
+    add wave -divider "Packet Counter Internal Signals"
+    add wave -noupdate -label PKT_INC ${PATH}/pkt_inc
+    add wave -noupdate -label PKT_CLR ${PATH}/pkt_clr
+    add wave -noupdate -label PKT_CNT ${PATH}/pkt_cnt
+}

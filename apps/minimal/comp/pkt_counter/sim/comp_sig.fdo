@@ -1,0 +1,11 @@
+#Paths
+set UUT_PATH "/testbench/uut"
+
+source "./signals.fdo"
+
+# --- Signály ze samotného testbenche ---
+add wave -divider "System Signals"
+add wave -noupdate -label CLK   /testbench/clk
+add wave -noupdate -label RESET /testbench/reset
+
+tb_internals $UUT_PATH

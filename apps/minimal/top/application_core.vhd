@@ -144,6 +144,11 @@ architecture FULL of APPLICATION_CORE is
     signal hbm_reset_s                   : std_logic_vector(HBM_MODULES-1 downto 0);
     signal hbm_init_done_s               : std_logic_vector(HBM_MODULES-1 downto 0);
 
+    -- Packet counter signals
+    signal pkt_inc                       : std_logic;
+    signal pkt_clr                       : std_logic := '0';
+    signal pkt_cnt                       : std_logic_vector(31 downto 0);
+
 begin
 
     assert ((DMA_STREAMS = ETH_STREAMS) or (DMA_STREAMS < ETH_STREAMS and DMA_STREAMS = 1))
@@ -605,6 +610,22 @@ begin
         MI_DRD  => split_mi_drd(ETH_STREAMS+1),
         MI_ARDY => split_mi_ardy(ETH_STREAMS+1),
         MI_DRDY => split_mi_drdy(ETH_STREAMS+1)
+    );
+
+    -- Packet increment logic
+    -- Increment packet counter when end-of-frame is detected and both source and destination are ready
+    pkt_inc <= '1' when ((or ETH_RX_MFB_EOF) = '1' and ETH_RX_MFB_SRC_RDY = '1' and ETH_RX_MFB_DST_RDY = '1') else '0';
+
+    pkt_counter_i : entity work.PKT_COUNTER
+    generic map (
+        DATA_WIDTH => 32
+    )
+    port map (
+        CLK     => APP_CLK,
+        RESET   => APP_RESET(0),
+        PKT_INC => pkt_inc,
+        PKT_CLR => pkt_clr,
+        PKT_CNT => pkt_cnt
     );
 
 end architecture;
