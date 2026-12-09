@@ -1,0 +1,7 @@
+proc tb_internals { PATH } {
+    # --- Vnitřní signály testované komponenty ---
+    add wave -divider "Internal Signals"
+    add wave "$PATH/busy"
+    add wave "$PATH/done"
+    add wave "$PATH/start"
+}

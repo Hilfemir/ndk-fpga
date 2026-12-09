@@ -1,0 +1,22 @@
+set FIRMWARE_BASE "../../../../.."
+set COMP_BASE     ".."
+
+set TB_FILE       "./testbench.vhd"
+set SIG_FILE      "./comp_sig.fdo"
+
+set MOD ""
+
+set COMPONENTS [list \
+    [list "SINGLE_FRAME_GEN" $COMP_BASE "FULL"] \
+]
+
+# Bez DEBUG vopt běží s -nodebug a signály testbenche nejsou vidět
+set SIM_FLAGS(DEBUG) true
+
+source "$FIRMWARE_BASE/build/Modelsim.inc.fdo"
+
+# Potlačení varování
+quietly set StdArithNoWarnings 1
+quietly set NumericStdNoWarnings 1
+
+nb_sim_run 40us

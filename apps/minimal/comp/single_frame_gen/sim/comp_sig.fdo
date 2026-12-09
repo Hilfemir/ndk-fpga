@@ -1,0 +1,19 @@
+#Paths
+set UUT_PATH "/testbench/uut"
+
+source "./signals.fdo"
+
+# --- Signály ze samotného testbenche ---
+add wave -divider "Single Frame Generator - System"
+add wave -noupdate -label CLK   /testbench/clk
+add wave -noupdate -label RESET /testbench/reset
+
+add wave -divider "MFB & MVB"
+add wave -noupdate -label MFB_SRC_RDY /testbench/mfb_src_rdy 
+add wave -noupdate -label MFB_DST_RDY /testbench/mfb_dst_rdy
+add wave -noupdate -label MFB_SOF /testbench/mfb_sof 
+add wave -noupdate -label MFB_EOF /testbench/mfb_eof
+add wave -noupdate -radix hexadecimal -label MFB_DATA /testbench/mfb_data
+add wave -noupdate -label MVB_VLD /testbench/mvb_vld
+
+tb_internals $UUT_PATH

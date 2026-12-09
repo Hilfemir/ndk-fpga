@@ -1,0 +1,1 @@
+lappend MOD "$ENTITY_BASE/single_frame_gen.vhd"
