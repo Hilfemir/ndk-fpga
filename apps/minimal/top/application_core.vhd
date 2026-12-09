@@ -609,12 +609,14 @@ begin
         MI_BE   => split_mi_be(ETH_STREAMS+1),
         MI_DRD  => split_mi_drd(ETH_STREAMS+1),
         MI_ARDY => split_mi_ardy(ETH_STREAMS+1),
-        MI_DRDY => split_mi_drdy(ETH_STREAMS+1)
+        MI_DRDY => split_mi_drdy(ETH_STREAMS+1),
+
+        PKT_CNT => pkt_cnt
     );
 
     -- Packet increment logic
     -- Increment packet counter when end-of-frame is detected and both source and destination are ready
-    pkt_inc <= '1' when ((or ETH_RX_MFB_EOF) = '1' and ETH_RX_MFB_SRC_RDY = '1' and ETH_RX_MFB_DST_RDY = '1') else '0';
+    pkt_inc <= '1' when (ETH_RX_MFB_EOF(0) = '1' and ETH_RX_MFB_SRC_RDY(0) = '1' and ETH_RX_MFB_DST_RDY(0) = '1') else '0';
 
     pkt_counter_i : entity work.PKT_COUNTER
     generic map (

@@ -22,7 +22,10 @@ entity MI_REGS is
         MI_BE   : in  std_logic_vector((DATA_WIDTH/8)-1 downto 0);
         MI_DRD  : out std_logic_vector(DATA_WIDTH-1 downto 0);
         MI_ARDY : out std_logic;
-        MI_DRDY : out std_logic
+        MI_DRDY : out std_logic;
+
+        -- Pocitadlo paketu
+        PKT_CNT : out std_logic_vector(DATA_WIDTH-1 downto 0)
     );
 end entity;
 
@@ -102,6 +105,8 @@ begin
                             MI_DRD <= reg_0x4;
                         when x"8" =>
                             MI_DRD <= reg_0x8;
+                        when x"c" =>
+                            MI_DRD <= PKT_CNT;
                         when others =>
                             -- Adresa 0x0 je Write-Only -> při čtení vrací nuly
                             MI_DRD <= (others => '0');
